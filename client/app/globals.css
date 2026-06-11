@@ -1,0 +1,250 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 255, 255, 255;
+  --background-start-rgb: 17, 24, 39;
+  --background-end-rgb: 0, 0, 0;
+  --accent-glow-color: 139, 92, 246; /* Purple glow */
+
+  /* Gradients */
+  --blue-gradient: linear-gradient(to right, #3b82f6, #2563eb);
+  --purple-gradient: linear-gradient(to right, #8b5cf6, #6d28d9);
+  --pink-gradient: linear-gradient(to right, #ec4899, #db2777);
+  --green-gradient: linear-gradient(to right, #10b981, #059669);
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+  min-height: 100vh;
+}
+
+
+
+
+/* --- Mobile-native chat additions --- */
+
+/* Use dynamic viewport units for keyboard safety */
+.h-screen-dvh { height: 100dvh; }
+
+/* Prevent iOS bounce while keeping internal scroll */
+html, body { overscroll-behavior-y: none; }
+
+/* Disable iOS auto-zoom on input focus by ensuring 16px+ font in inputs */
+input, textarea { font-size: 16px; }
+@media (min-width: 640px) { input, textarea { font-size: inherit; } }
+
+/* Smooth font rendering */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Slimmer scrollbars inside chat panels */
+.scrollbar-slim::-webkit-scrollbar { width: 6px; height: 6px; }
+.scrollbar-slim::-webkit-scrollbar-thumb { background: rgba(148,163,184,.3); border-radius: 999px; }
+
+/* Selection color */
+::selection { background: rgba(59,130,246,.35); }
+
+
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-purple-500 to-blue-500;
+  }
+
+  .btn-gradient {
+    @apply bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-bold py-2 px-6 rounded-lg transition-all duration-200 shadow-lg;
+  }
+
+  .card-gradient {
+    @apply bg-gradient-to-br from-gray-800/70 to-gray-900/70 backdrop-blur-sm border border-gray-700/50 rounded-xl;
+  }
+
+  .bg-glass {
+    @apply bg-black/60 backdrop-blur-xl border border-gray-800/50;
+  }
+
+  .bg-glass-light {
+    @apply bg-white/60 backdrop-blur-xl border border-gray-300/50;
+  }
+}
+
+/* Font variables */
+.font-poppins {
+  font-family: var(--font-poppins), system-ui, sans-serif;
+}
+
+.font-inter {
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+/* Dark mode variables */
+.dark {
+  --accent-glow-color: 139, 92, 246; /* Purple glow */
+  color-scheme: dark;
+}
+
+/* Custom scrollbar for glassmorphism UI */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(31, 41, 55, 0.5);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(75, 85, 99, 0.5);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(107, 114, 128, 0.5);
+}
+
+/* Ensure images don't break layout */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Glassmorphism effects */
+.bg-glass-gradient {
+  background: linear-gradient(
+    135deg,
+    rgba(31, 41, 55, 0.4),
+    rgba(17, 24, 39, 0.7)
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(63, 63, 70, 0.5);
+}
+
+/* Gradient borders */
+.gradient-border {
+  position: relative;
+  background-clip: padding-box;
+  border: solid 1px transparent;
+}
+
+.gradient-border:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  margin: -1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    to right,
+    rgba(139, 92, 246, 0.5),
+    rgba(79, 70, 229, 0.5)
+  );
+}
+
+/* Animation utilities */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Button states */
+.btn-hover-effect {
+  transition: all 0.2s ease;
+}
+
+.btn-hover-effect:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(139, 92, 246, 0.4);
+}
+
+
+
+
+/* --- Landing aesthetic (dark/blue) --- */
+.landing {
+  background-color: #0a0e1a;
+  color: rgb(229, 231, 235);
+  position: relative;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(59, 130, 246, 0.15), transparent 50%),
+    radial-gradient(ellipse 60% 50% at 80% 50%, rgba(37, 99, 235, 0.08), transparent 50%),
+    radial-gradient(ellipse 60% 50% at 20% 80%, rgba(59, 130, 246, 0.06), transparent 50%);
+}
+
+/* Subtle dot grid */
+.landing::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-size: 32px 32px;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.font-display { font-family: var(--font-display); }
+.font-body    { font-family: var(--font-body); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up   { animation: fadeUp 0.7s ease-out both; }
+.animate-fade-up-1 { animation: fadeUp 0.7s ease-out 0.1s both; }
+.animate-fade-up-2 { animation: fadeUp 0.7s ease-out 0.2s both; }
+.animate-fade-up-3 { animation: fadeUp 0.7s ease-out 0.3s both; }
+.animate-fade-up-4 { animation: fadeUp 0.7s ease-out 0.4s both; }
+
+/* Underline that draws on hover */
+.link-pull {
+  position: relative;
+  display: inline-block;
+}
+.link-pull::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.link-pull:hover::after { transform: scaleX(1); }

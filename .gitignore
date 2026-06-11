@@ -1,0 +1,40 @@
+# =========================
+# Environment Variables
+# =========================
+.env
+.env.*
+!.env.example
+
+# =========================
+# Next.js (client)
+# =========================
+client/node_modules/
+client/.next/
+client/out/
+client/build/
+
+# Logs
+client/npm-debug.log*
+client/yarn-debug.log*
+client/yarn-error.log*
+client/pnpm-debug.log*
+
+# =========================
+# Flask (server)
+# =========================
+server/__pycache__/
+server/*.py[cod]
+server/*$py.class
+
+# Virtual Environments
+server/venv/
+server/.venv/
+server/env/
+
+# Flask instance files
+server/instance/
+
+# Python build files
+server/build/
+server/dist/
+server/*.egg-info/
