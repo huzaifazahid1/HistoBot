@@ -134,8 +134,8 @@ final-chatbot/
 ### 1. Clone the repo
 
 ```bash
-git clone https://github.com/your-username/final-chatbot.git
-cd final-chatbot
+git clone https://github.com/huzaifazahid1/HistoBot.git
+cd HistoBot
 ```
 
 ---
