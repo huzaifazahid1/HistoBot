@@ -50,7 +50,7 @@ export function Footer() {
           </div>
           <div className="flex items-center gap-6">
             
-             <a href="https://github.com"
+             <a href="https://github.com/huzaifazahid1/HistoBot"
               target="_blank"
               rel="noreferrer"
               className="link-pull inline-flex items-center gap-1.5 text-gray-400 hover:text-white"
